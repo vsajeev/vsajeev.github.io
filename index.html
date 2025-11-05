@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnu Purushothaman Sajeev - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #0a0a14 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.15) 0%, rgba(0, 10, 30, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, #8B0000, #00F0FF, #FFD700) 1;
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #DC143C, #00F0FF, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 30px rgba(220, 20, 60, 0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #e8e8e8;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #DC143C, #00F0FF);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav a:hover {
+            color: #00F0FF;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 240, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.15) 0%, transparent 60%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a0505 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) translateY(0); opacity: 0.3; }
+            50% { transform: scale(1.2) translateY(-20px); opacity: 0.5; }
+        }
+
+        .hero > div {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #DC143C 50%, #00F0FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -2px;
+            text-shadow: 0 0 80px rgba(220, 20, 60, 0.5);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(220, 20, 60, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.8)); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #FFD700, #00F0FF, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero .description {
+            font-size: 1.2rem;
+            color: #b8b8b8;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, #DC143C 0%, #00F0FF 50%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -1px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #DC143C, #00F0FF, #FFD700);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(220, 20, 60, 0.5);
+        }
+
+        /* About Section */
+        #about {
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #0f0a0f 100%);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: 
+                radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #0f0a0f 0%, #0a0a14 100%);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .experience-card {
+            background: linear-gradient(135deg, rgba(26, 10, 10, 0.8) 0%, rgba(10, 10, 26, 0.6) 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, #DC143C, #00F0FF, #FFD700);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+            transition: opacity 0.5s;
+        }
+
+        .experience-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 60px rgba(220, 20, 60, 0.4),
+                0 0 40px rgba(0, 240, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .experience-card:hover::before {
+            opacity: 1;
+        }
+
+        .experience-card:hover::after {
+            opacity: 1;
+            transform: rotate(45deg);
+        }
+
+        .experience-card h3 {
+            background: linear-gradient(135deg, #DC143C, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .experience-card .role {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 10px rgba(0, 240, 255, 0.3);
+        }
+
+        .experience-card .date {
+            color: #00F0FF;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            color: #c8c8c8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-card li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .experience-card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #00F0FF;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Education Section */
+        #education {
+            background: 
+                radial-gradient(circle at 0% 100%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a14 0%, #0a0a0a 100%);
+        }
+
+        /* Certifications Section */
+        #certifications {
+            background: 
+                radial-gradient(circle at 0% 50%, rgba(255, 215, 0, 0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a14 0%, #0a0a0a 100%);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: 
+                radial-gradient(circle at 100% 0%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #0f0a0f 100%);
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cert-item {
+            background: linear-gradient(135deg, rgba(26, 10, 10, 0.6) 0%, rgba(10, 10, 26, 0.4) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .cert-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .cert-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: #00F0FF;
+            box-shadow: 
+                0 16px 48px rgba(0, 240, 255, 0.3),
+                0 0 40px rgba(220, 20, 60, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .cert-item:hover::before {
+            left: 100%;
+        }
+
+        .cert-item h3 {
+            color: #fff;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(220, 20, 60, 0.08) 0%, transparent 60%),
+                linear-gradient(180deg, #0f0a0f 0%, #0a0a14 100%);
+        }
+
+        .skills-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            margin-bottom: 3.5rem;
+        }
+
+        .skill-category h3 {
+            background: linear-gradient(90deg, #FFD700, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(0, 128, 255, 0.15) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+            color: #e8e8e8;
+            box-shadow: 
+                0 4px 16px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 215, 0, 0.3) 50%, transparent 70%);
+            transform: rotate(0deg);
+            transition: transform 0.6s;
+        }
+
+        .skill-item:hover {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.3) 0%, rgba(0, 240, 255, 0.25) 100%);
+            border-color: #00F0FF;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 8px 32px rgba(0, 240, 255, 0.4),
+                0 0 30px rgba(255, 215, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .skill-item:hover::before {
+            transform: rotate(180deg);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a14 0%, #0a0a0a 100%);
+            text-align: center;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: #c8c8c8;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4) 0%, rgba(0, 128, 255, 0.3) 100%);
+            color: #fff;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 
+                0 8px 24px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50px;
+            padding: 2px;
+            background: linear-gradient(135deg, #DC143C, #00F0FF, #FFD700);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.6;
+        }
+
+        .contact-link::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.4) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 16px 48px rgba(0, 240, 255, 0.4),
+                0 0 40px rgba(220, 20, 60, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-link:hover::before {
+            opacity: 1;
+        }
+
+        .contact-link:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 2px solid transparent;
+            border-image: linear-gradient(90deg, #DC143C, #00F0FF, #FFD700) 1;
+            color: #888;
+        }
+
+        footer p {
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Button styling for project links */
+        .btn {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4) 0%, rgba(0, 128, 255, 0.3) 100%);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            border: 2px solid rgba(0, 240, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.5) 0%, rgba(0, 240, 255, 0.4) 100%);
+            border-color: #00F0FF;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 240, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Vishnu Purushothaman Sajeev</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <h1>Vishnu Purushothaman Sajeev</h1>
+            <p class="subtitle">Startup Founding Member | MBA Candidate</p>
+            <p class="description">Economics graduate with expertise in marketing strategy, business development, and entrepreneurial ventures.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About</h2>
+            <div class="about-content">
+                <p>Strategic storyteller and data-driven thinker blending marketing insight with analytical firepower. From scaling restaurant growth remotely to decoding strategy in boardrooms, I thrive at the intersection of creativity, numbers, and hustle. On a mission to turn bold ideas into business wins.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3><a href="https://gabriel.ai" target="_blank" style="text-decoration: none; background: linear-gradient(135deg, #DC143C, #FFD700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Gabriel AI</a></h3>
+                    <div class="role">Founding Member - Strategy</div>
+                    <div class="date">Aug 2025 - Present</div>
+                    <ul>
+                        <li>GTM & marketing specialist; built multi-channel outreach playbooks for scale</li>
+                        <li>AI Strategy & Implementation</li>
+                        <li>Strategic Project Management</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Insight Hospitality Inc</h3>
+                    <div class="role">Growth Marketing Analyst</div>
+                    <div class="date">Aug 2023 - Apr 2024</div>
+                    <ul>
+                        <li>Launched a digital engagement initiative to explore real world marketing challenges</li>
+                        <li>Increased online orders by 12% through targeted data-driven customer analysis</li>
+                        <li>Developed analytics dashboard, reducing promotional decision time by 35%</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Matrix LED Pvt. Ltd</h3>
+                    <div class="role">Business Strategy Analyst</div>
+                    <div class="date">Aug 2020 - Feb 2023</div>
+                    <ul>
+                        <li>Reduced operational overhead by 20% and increased event profitability by 15% through workforce and cost structure optimization</li>
+                        <li>Cut expenditures by 25% and improved vendor terms, saving $150K and driving $300K in total budget efficiency</li>
+                        <li>Enhanced forecasting accuracy to 95%, leading to a 20% profit margin increase and $400K in revenue growth</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Gurunanak College</h3>
+                    <div class="role">Joint Secretary</div>
+                    <div class="date">Nov 2020 - Nov 2021</div>
+                    <ul>
+                        <li>Led student initiatives and event execution, boosting campus engagement through cross-functional coordination and strategic planning</li>
+                        <li>Acted as a liaison between students and administration, resolving concerns and shaping inclusive student policies</li>
+                        <li>Strengthened leadership and problem-solving skills through hands-on work in event management, communication, and crisis resolution</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3>DePaul University</h3>
+                    <div class="role">MBA in Marketing Strategy & Planning</div>
+                    <div class="date">Expected Graduation: 2026</div>
+                    <ul>
+                        <li>Focus on marketing strategy and planning</li>
+                        <li>Advanced coursework in consumer behavior</li>
+                        <li>Strategic brand management</li>
+                        <li>Digital Business Strategy</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Guru Nanak College</h3>
+                    <div class="role">BA in Economics</div>
+                    <div class="date">Graduated: 2023</div>
+                    <ul>
+                        <li>Strong foundation in microeconomics and macroeconomics</li>
+                        <li>Quantitative analysis and research methods</li>
+                        <li>Economic policy and market dynamics</li>
+                        <li>Statistical modeling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3>Spotify Marketing Strategy Analysis</h3>
+                    <div class="role">Streaming Reimagined: Where Pricing Meets Personal Connection</div>
+                    <div class="date">2025</div>
+                    <ul>
+                        <li>Conducted comprehensive competitive analysis of music streaming platforms (Apple Music, Amazon Music, YouTube Music)</li>
+                        <li>Performed SWOT analysis and environmental scanning to identify market opportunities and positioning strategies</li>
+                        <li>Designed "Duo Enhanced" concept featuring shared recommendations, joint playlists, and live listening parties</li>
+                        <li>Proposed innovative monetization strategies including AR/VR integration, exclusive content partnerships, and loyalty programs</li>
+                    </ul>
+                    <a href="http://portfolio.vsajeev.com" class="btn" style="display: inline-block; margin-top: 1rem;" target="_blank">📄 View Full Presentation</a>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Tetra Pak Digital Transformation Analysis</h3>
+                    <div class="role">AI Factory & Digital Transformation Strategy</div>
+                    <div class="date">2025</div>
+                    <ul>
+                        <li>Analyzed Tetra Pak's digital evolution using the AI Factory model, evaluating connected packaging, digital twins, and predictive maintenance systems</li>
+                        <li>Assessed shift from traditional billing to outcome-based service contracts tied to measurable performance KPIs</li>
+                        <li>Evaluated Industry 4.0 positioning across price-performance curve from operational excellence to performance leadership</li>
+                        <li>Delivered strategic insights on data governance, MES integration, and competitive differentiation in smart manufacturing</li>
+                    </ul>
+                    <a href="computer:///mnt/user-data/outputs/Tetra_Pak_Digital_Transformation.pdf" class="btn" style="display: inline-block; margin-top: 1rem;">📄 View Full Presentation</a>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Waterton Real Estate Digital Transformation</h3>
+                    <div class="role">AI & Platform Strategy for Smart Living</div>
+                    <div class="date">2025</div>
+                    <ul>
+                        <li>Developed digital transformation roadmap shifting Waterton from property management to lifestyle experience platform using AI Factory framework</li>
+                        <li>Designed "WATTie" AI concierge system for 24/7 personalized resident services, amenity management, and smart-home integration</li>
+                        <li>Proposed community ecosystem with local marketplace partnerships and outcome-based revenue streams including premium packages and smart upgrades</li>
+                        <li>Applied scale, scope, and learning effects to optimize predictive maintenance, dynamic pricing, and cross-property intelligence</li>
+                    </ul>
+                    <a href="computer:///mnt/user-data/outputs/Waterton_Real_Estate_Strategy.pdf" class="btn" style="display: inline-block; margin-top: 1rem;">📄 View Full Presentation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2>Certifications</h2>
+            <div class="certifications-grid">
+                <div class="cert-item">
+                    <h3>McKinsey Forward Program</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>Management Consulting Skills Mastery 2025</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>Strategic Thinking Tips to Solve Problems and Innovate</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>Bloomberg Finance Fundamentals</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>Careers in Finance</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>Goldman Sachs - Operations Job Simulation</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>HubSpot Email Marketing</h3>
+                </div>
+                <div class="cert-item">
+                    <h3>HubSpot Sales Software</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Business & Strategy</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Strategic Planning</div>
+                        <div class="skill-item">Market Analysis</div>
+                        <div class="skill-item">Business Development</div>
+                        <div class="skill-item">Competitive Analysis</div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Marketing</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Marketing Strategy</div>
+                        <div class="skill-item">Brand Management</div>
+                        <div class="skill-item">Digital Marketing</div>
+                        <div class="skill-item">Consumer Insights</div>
+                        <div class="skill-item">Email Marketing</div>
+                        <div class="skill-item">Sales Software</div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Analytics</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Data Analysis</div>
+                        <div class="skill-item">Financial Modeling</div>
+                        <div class="skill-item">Market Research</div>
+                        <div class="skill-item">Economic Analysis</div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Strategic Communications</div>
+                        <div class="skill-item">Agile Thinking</div>
+                        <div class="skill-item">Critical Thinking</div>
+                        <div class="skill-item">Problem Solving</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <p>I'm always interested in connecting with fellow entrepreneurs, discussing innovative projects, or exploring new opportunities.</p>
+                <div class="contact-links">
+                    <a href="mailto:vishnupurushothamansajeev@gmail.com" class="contact-link"><span>Gmail</span></a>
+                    <a href="https://www.linkedin.com/in/vsajeev" class="contact-link" target="_blank"><span>LinkedIn</span></a>
+                    <a href="https://home.gabrielai.co" class="contact-link" target="_blank"><span>Gabriel AI</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Vishnu Purushothaman Sajeev. All rights reserved.</p>
+    </footer>
+</body>
+</html>
